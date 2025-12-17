@@ -96,3 +96,10 @@ public/uploads/
 *token*
 *api_key*
 
+# Buyer documentation (only for purchasers)
+BUYER_DOCUMENTATION.md
+*BUYER*
+*DOCUMENTATION*
+*INSTALLATION*
+*SETUP_GUIDE*
+
