@@ -9,7 +9,6 @@ export default defineConfig({
   schema: "./shared/schema.ts",
   dialect: "postgresql",
   dbCredentials: {
-    // Use environment variable with fallback for backward compatibility
-    url: process.env.DATABASE_URL || "postgresql://postgres:mydatabase456%4012@db.lgmhziyouvylsiqvgjtd.supabase.co:5432/postgres",
+    url: process.env.DATABASE_URL,
   },
 });
