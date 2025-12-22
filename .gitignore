@@ -95,6 +95,7 @@ public/uploads/
 *credential*
 *token*
 *api_key*
+supabase.ts
 
 # Buyer documentation (only for purchasers)
 BUYER_DOCUMENTATION.md
@@ -102,4 +103,6 @@ BUYER_DOCUMENTATION.md
 *DOCUMENTATION*
 *INSTALLATION*
 *SETUP_GUIDE*
+
+Oldmainprjct-DB.sql
 

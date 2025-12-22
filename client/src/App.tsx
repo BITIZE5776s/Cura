@@ -24,22 +24,23 @@ import Reports from "@/pages/reports";
 import ReportDetailPage from "@/pages/report-detail";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, loading } = useAuth();
+  // TEMPORARY: Authentication disabled for testing
+  // const { isAuthenticated, loading } = useAuth();
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">جاري التحميل...</p>
-        </div>
-      </div>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <div className="min-h-screen flex items-center justify-center bg-gray-50">
+  //       <div className="text-center">
+  //         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
+  //         <p className="text-gray-600">جاري التحميل...</p>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
-  if (!isAuthenticated) {
-    return <Redirect to="/login" />;
-  }
+  // if (!isAuthenticated) {
+  //   return <Redirect to="/login" />;
+  // }
 
   return <>{children}</>;
 }
@@ -76,32 +77,23 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
 }
 
 function Router() {
-  const { isAuthenticated, loading } = useAuth();
+  // TEMPORARY: Authentication disabled for testing - always redirect to dashboard
+  // const { isAuthenticated, loading } = useAuth();
 
   return (
     <Switch>
-      {/* Default route - redirect based on auth status */}
+      {/* Default route - redirect to dashboard */}
       <Route path="/">
-        {loading ? (
-          <div className="min-h-screen flex items-center justify-center bg-gray-50">
-            <div className="text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
-              <p className="text-gray-600">جاري التحميل...</p>
-            </div>
-          </div>
-        ) : isAuthenticated ? (
           <Redirect to="/dashboard" />
-        ) : (
-          <Redirect to="/login" />
-        )}
       </Route>
 
       {/* Public routes */}
-      <Route path="/login">
+      {/* TEMPORARY: Login disabled for testing */}
+      {/* <Route path="/login">
         <PublicRoute>
           <Login />
         </PublicRoute>
-      </Route>
+      </Route> */}
 
       <Route path="/dashboard">
         <ProtectedRoute>

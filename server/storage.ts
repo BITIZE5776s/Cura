@@ -257,6 +257,8 @@ export class SupabaseStorage implements IStorage {
   async getAllDocuments(): Promise<DocumentWithDetails[] | null> {
     try {
       console.log('Fetching all documents...');
+      
+      // Try to fetch with joins first
       const { data, error } = await supabase.from("documents").select(`
         *,
         sections (*),
@@ -265,19 +267,61 @@ export class SupabaseStorage implements IStorage {
       `).order('created_at', { ascending: false });
 
       if (error) {
-        console.error('Error fetching all documents:', error);
+        console.error('Error fetching all documents with joins:', error);
+        // Fallback: fetch documents without joins
+        console.log('Attempting to fetch documents without joins...');
+        const { data: simpleData, error: simpleError } = await supabase
+          .from("documents")
+          .select("*")
+          .order('created_at', { ascending: false });
+        
+        if (simpleError) {
+          console.error('Error fetching documents without joins:', simpleError);
         return [];
       }
 
-      console.log(`Fetched ${data?.length || 0} documents`);
+        console.log(`Fetched ${simpleData?.length || 0} documents (without joins)`);
 
-      // Add is_favorited field (default to false for backward compatibility)
-      const documentsWithFavorites = data?.map((doc: any) => ({
+        // Return documents with minimal structure
+        return simpleData?.map((doc: any) => ({
         ...doc,
-        sections: doc.sections,
-        users: doc.users,
-        is_favorited: false // Default to false when no user context
+          sections: null,
+          users: null,
+          papers: [],
+          is_favorited: false
       })) || [];
+      }
+
+      console.log(`Fetched ${data?.length || 0} documents with joins`);
+
+      // Handle documents where joins might have failed
+      const documentsWithFavorites = data?.map((doc: any) => {
+        // Ensure sections is an object or null, not an array
+        let sectionsData = doc.sections;
+        if (Array.isArray(sectionsData)) {
+          sectionsData = sectionsData[0] || null;
+        }
+        
+        // Ensure users is an object or null, not an array
+        let usersData = doc.users;
+        if (Array.isArray(usersData)) {
+          usersData = usersData[0] || null;
+        }
+        
+        // Ensure papers is an array
+        let papersData = doc.papers;
+        if (!Array.isArray(papersData)) {
+          papersData = papersData ? [papersData] : [];
+        }
+        
+        return {
+          ...doc,
+          sections: sectionsData,
+          users: usersData,
+          papers: papersData,
+          is_favorited: false // Default to false when no user context
+        };
+      }) || [];
 
       return documentsWithFavorites;
     } catch (error) {
@@ -1844,7 +1888,32 @@ export class SupabaseStorage implements IStorage {
 
       if (docsError) {
         console.error('Error getting documents:', docsError);
-        return null;
+        // Fallback: fetch without joins
+        console.log('Attempting to fetch documents without joins...');
+        const { data: simpleDocs, error: simpleError } = await supabase
+          .from('documents')
+          .select('*');
+        
+        if (simpleError) {
+          console.error('Error fetching documents without joins:', simpleError);
+          return [];
+        }
+        
+        // Get favorites for simple docs
+        const { data: favorites } = await supabaseAdmin
+          .from('user_favorites')
+          .select('document_id')
+          .eq('user_id', userId);
+        
+        const favoritedIds = new Set(favorites?.map(fav => fav.document_id) || []);
+        
+        return simpleDocs?.map((doc: any) => ({
+          ...doc,
+          sections: null,
+          users: null,
+          papers: [],
+          is_favorited: favoritedIds.has(doc.id)
+        })) || [];
       }
 
       // Then, get user's favorites using admin client to bypass RLS
@@ -1855,7 +1924,7 @@ export class SupabaseStorage implements IStorage {
 
       if (favError) {
         console.error('Error getting user favorites:', favError);
-        return null;
+        // Continue without favorites
       }
 
       // Create a set of favorited document IDs for quick lookup
@@ -1868,11 +1937,31 @@ export class SupabaseStorage implements IStorage {
       // Transform the data to include is_favorited field
       const documentsWithFavorites = documents?.map((doc: any) => {
         const isFavorited = favoritedIds.has(doc.id);
+        
+        // Ensure sections is an object or null, not an array
+        let sectionsData = doc.sections;
+        if (Array.isArray(sectionsData)) {
+          sectionsData = sectionsData[0] || null;
+        }
+        
+        // Ensure users is an object or null, not an array
+        let usersData = doc.users;
+        if (Array.isArray(usersData)) {
+          usersData = usersData[0] || null;
+        }
+        
+        // Ensure papers is an array
+        let papersData = doc.papers;
+        if (!Array.isArray(papersData)) {
+          papersData = papersData ? [papersData] : [];
+        }
+        
         console.log(`📄 Document ${doc.id} (${doc.title}): is_favorited = ${isFavorited}`);
         return {
           ...doc,
-          sections: doc.sections,
-          users: doc.users,
+          sections: sectionsData,
+          users: usersData,
+          papers: papersData,
           is_favorited: isFavorited
         };
       }) || [];
@@ -1880,7 +1969,7 @@ export class SupabaseStorage implements IStorage {
       return documentsWithFavorites;
     } catch (error) {
       console.error('Error getting documents with user favorites:', error);
-      return null;
+      return [];
     }
   }
 }

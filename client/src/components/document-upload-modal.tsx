@@ -68,7 +68,7 @@ export function DocumentUploadModal({ isOpen, onClose }: DocumentUploadModalProp
       sectionId: "",
       metadata: {
         priority: "متوسطة",
-        court: "محكمة الاستئناف بالرباط",
+        court: "",
         notes: "",
       },
     },

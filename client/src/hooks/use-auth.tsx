@@ -19,49 +19,66 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  // TEMPORARY: Mock user for testing - authentication disabled
+  const mockUser: User = {
+    id: "test-user-id",
+    username: "admin",
+    email: "admin@example.com",
+    fullName: "مستخدم تجريبي",
+    role: "admin",
+    isActive: true,
+    isRestricted: false,
+    createdAt: new Date().toISOString(),
+  };
 
-  useEffect(() => {
-    const initializeAuth = async () => {
-      try {
-        // First, check if there's an existing session
-        const currentUser = await authService.getCurrentUser();
-        if (currentUser) {
-          setUser(currentUser);
-          setLoading(false);
-          return; // Exit early if we found a user
-        }
+  const [user, setUser] = useState<User | null>(mockUser);
+  const [loading, setLoading] = useState(false);
 
-        // If no user found, set loading to false
-        setLoading(false);
+  // TEMPORARY: Authentication disabled for testing
+  // useEffect(() => {
+  //   const initializeAuth = async () => {
+  //     try {
+  //       // First, check if there's an existing session
+  //       const currentUser = await authService.getCurrentUser();
+  //       if (currentUser) {
+  //         setUser(currentUser);
+  //         setLoading(false);
+  //         return; // Exit early if we found a user
+  //       }
 
-        // Then set up the auth state change listener
-        const { data: authListener } = authService.onAuthStateChange((user) => {
-          setUser(user);
-          setLoading(false);
-        });
+  //       // If no user found, set loading to false
+  //       setLoading(false);
 
-        return () => {
-          authListener?.subscription.unsubscribe();
-        };
-      } catch (error) {
-        console.error('Auth initialization error:', error);
-        setLoading(false);
-      }
-    };
+  //       // Then set up the auth state change listener
+  //       const { data: authListener } = authService.onAuthStateChange((user) => {
+  //         setUser(user);
+  //         setLoading(false);
+  //       });
 
-    initializeAuth();
-  }, []);
+  //       return () => {
+  //         authListener?.subscription.unsubscribe();
+  //       };
+  //     } catch (error) {
+  //       console.error('Auth initialization error:', error);
+  //       setLoading(false);
+  //     }
+  //   };
 
+  //   initializeAuth();
+  // }, []);
+
+  // TEMPORARY: Authentication disabled for testing
   const login = async (credentials: { email: string; password: string }) => {
-    const user = await authService.login(credentials);
-    setUser(user);
+    // const user = await authService.login(credentials);
+    // setUser(user);
+    console.log("Login disabled for testing");
   };
 
   const logout = async () => {
-    await authService.logout();
-    setUser(null);
+    // TEMPORARY: Logout disabled for testing
+    // await authService.logout();
+    // setUser(null);
+    console.log("Logout disabled for testing");
   };
 
   const value: AuthContextType = {

@@ -118,7 +118,7 @@ export default function DocumentEditor({ documentId }: DocumentEditorProps) {
       status: document?.status || "",
       metadata: document?.metadata || {
         priority: "متوسطة",
-        court: "محكمة الاستئناف بالرباط",
+        court: "",
         notes: "",
       },
     },
@@ -142,7 +142,7 @@ export default function DocumentEditor({ documentId }: DocumentEditorProps) {
         status: document.status,
         metadata: document.metadata || {
           priority: "متوسطة",
-          court: "محكمة الاستئناف بالرباط",
+          court: "",
           notes: "",
         },
       });

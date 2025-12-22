@@ -73,11 +73,11 @@ export default function Login() {
             </div>
           </div>
           <CardTitle className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            نظام إدارة الأرشيف
+            نظام إدارة الوثائق
           </CardTitle>
           <div className="flex items-center justify-center space-x-2 space-x-reverse text-gray-600 dark:text-gray-300">
             <Building className="w-4 h-4" />
-            <p className="text-sm">محكمة الاستئناف بالمغرب</p>
+            <p className="text-sm">إدارة الوثائق القانونية</p>
           </div>
         </CardHeader>
 

@@ -376,7 +376,7 @@ export default function Documents() {
               <p className="text-gray-600 dark:text-gray-400">
                 {isFavoritesPage
                   ? "تصفح وإدارة الوثائق المفضلة"
-                  : "تصفح وإدارة جميع وثائق المحكمة"
+                  : "تصفح وإدارة جميع الوثائق"
                 }
               </p>
             </div>

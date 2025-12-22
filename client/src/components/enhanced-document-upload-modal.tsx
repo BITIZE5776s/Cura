@@ -87,7 +87,7 @@ export function EnhancedDocumentUploadModal({ isOpen, onClose }: EnhancedDocumen
       columnLabel: "",
       metadata: {
         priority: "متوسطة",
-        court: "محكمة الاستئناف بالرباط",
+        court: "",
         notes: "",
       },
     },

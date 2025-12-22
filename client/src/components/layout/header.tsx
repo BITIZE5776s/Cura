@@ -33,8 +33,10 @@ export function Header({ onSearch, searchQuery = "", isSidebarOpen = true, onTog
   const [, setLocation] = useLocation();
 
   const handleLogout = () => {
-    logout();
-    setLocation("/login");
+    // TEMPORARY: Logout disabled for testing
+    // logout();
+    // setLocation("/login");
+    console.log("Logout disabled for testing");
   };
 
   return (
@@ -61,10 +63,10 @@ export function Header({ onSearch, searchQuery = "", isSidebarOpen = true, onTog
             </div>
             <div>
               <h1 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center space-x-2 space-x-reverse">
-                <span>الأرشيف القضائي</span>
+                <span>نظام إدارة الوثائق</span>
                 <Building className="w-4 h-4 text-blue-600" />
               </h1>
-              <p className="text-xs text-gray-600 dark:text-gray-400">محكمة الاستئناف بالمغرب</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400">إدارة الوثائق القانونية</p>
             </div>
           </div>
         </div>
