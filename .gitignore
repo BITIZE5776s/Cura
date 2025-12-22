@@ -95,6 +95,7 @@ public/uploads/
 *credential*
 *token*
 *api_key*
+*supabase*
 supabase.ts
 
 # Buyer documentation (only for purchasers)
